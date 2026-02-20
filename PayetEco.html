@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éspérance | Communauté & Sérénité</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1B3022;
+            --primary: #2D5A27;
+            --sage: #8DAA91;
+            --mint: #C5E1A5;
+            --cream: #F8FAF8;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--cream);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-chat-toggle {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 20px !important;
+            border-radius: 50px;
+        }
+
+        .btn-chat-toggle:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #e8f0e6 0%, #c5e1a5 100%);
+            padding: 0 10%;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+
+        /* --- CULTE (Grid interactif) --- */
+        .culte-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .culte-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .culte-card:hover {
+            transform: translateY(-15px);
+            background: var(--primary);
+            color: white;
+        }
+
+        .culte-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--sage);
+        }
+
+        .culte-card:hover i { color: var(--mint); }
+
+        /* --- HISTOIRE --- */
+        .histoire-flex {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .history-text {
+            flex: 1;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* --- CHAT OVERLAY (Le centre commun) --- */
+        #chat-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chat-panel.open { right: 0; }
+
+        .chat-header {
+            padding: 30px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: var(--cream);
+        }
+
+        .chat-input {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        /* --- CONTACT & MAP --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-box {
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #d1dbd3;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ÉSPÉRANCE</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#histoire">Histoire</a></li>
+            <li><a href="#culte">Culte</a></li>
+            <li><a href="#lieu">Où sommes-nous</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" class="btn-chat-toggle" onclick="toggleChat()">Chat Commun</a></li>
+        </ul>
+    </nav>
+
+    <section id="accueil" class="hero">
+        <div class="hero-content" data-aos="zoom-in">
+            <h1>Cultiver l'espoir ensemble.</h1>
+            <p>Une communauté bienveillante guidée par la sérénité du vert.</p>
+        </div>
+    </section>
+
+    <section id="histoire">
+        <h2 class="section-title" data-aos="fade-up">Notre Histoire</h2>
+        <div class="histoire-flex">
+            <div class="history-text" data-aos="fade-right">
+                <p>Née d'une volonté de rassembler les âmes en quête de paix, <strong>Éspérance</strong> a commencé comme un simple cercle de discussion. Aujourd'hui, nous sommes une communauté vibrante qui croit en la force de la douceur et du renouveau symbolisé par nos nuances de vert.</p>
+            </div>
+            <div style="flex:1; background: var(--sage); height: 300px; border-radius: 30px;" data-aos="fade-left"></div>
+        </div>
+    </section>
+
+    <section id="culte" style="background: #f0f5f0;">
+        <h2 class="section-title" data-aos="fade-up">Le Culte</h2>
+        <div class="culte-container">
+            <div class="culte-card" data-aos="flip-left">
+                <i class="fa-solid fa-sun"></i>
+                <h3>Célébration Matinale</h3>
+                <p>Chaque dimanche à 10h. Un moment de reconnexion et de chants inspirants.</p>
+            </div>
+            <div class="culte-card" data-aos="flip-left" data-aos-delay="100">
+                <i class="fa-solid fa-hands-praying"></i>
+                <h3>Méditation Collective</h3>
+                <p>Mercredi soir. Un silence partagé pour apaiser l'esprit et le corps.</p>
+            </div>
+            <div class="culte-card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fa-solid fa-seedling"></i>
+                <h3>Jeunesse Éspérance</h3>
+                <p>Ateliers et enseignements adaptés pour les nouvelles générations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="lieu">
+        <h2 class="section-title" data-aos="fade-up">Où sommes-nous ?</h2>
+        <div class="contact-grid">
+            <div data-aos="fade-right">
+                <div class="info-box">
+                    <h3><i class="fa-solid fa-location-dot"></i> Adresse</h3>
+                    <p>12 rue de la Sérénité, 75000 Paris</p>
+                </div>
+                <div class="map-placeholder">
+                    <p><i class="fa-solid fa-map"></i> [Carte Interactive Google Maps]</p>
+                </div>
+            </div>
+            <div data-aos="fade-left" id="contact">
+                <h3>Contactez-nous</h3>
+                <form style="margin-top:20px; display:flex; flex-direction:column; gap:15px;">
+                    <input type="text" placeholder="Votre Nom">
+                    <input type="email" placeholder="Votre Email">
+                    <textarea placeholder="Votre message" style="height:150px; border-radius:10px; padding:12px; border:1px solid #ddd;"></textarea>
+                    <button type="button" class="btn-chat-toggle" style="border:none; cursor:pointer;">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="chat-panel">
+        <div class="chat-header">
+            <h3>Espace Commun</h3>
+            <i class="fa-solid fa-xmark" onclick="toggleChat()" style="cursor:pointer;"></i>
+        </div>
+        <div class="chat-messages" id="messages">
+            <div style="background:white; padding:10px; border-radius:10px; margin-bottom:10px;">
+                <strong>Admin :</strong> Bienvenue dans le centre de chat d'Éspérance !
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userMsg" placeholder="Écrire...">
+            <button onclick="send()" class="btn-chat-toggle" style="border:none; width:50px; height:45px; display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialisation des animations au scroll
+        AOS.init({ duration: 1000, once: true });
+
+        // Gestion du Chat
+        function toggleChat() {
+            document.getElementById('chat-panel').classList.toggle('open');
+        }
+
+        function send() {
+            const input = document.getElementById('userMsg');
+            if(input.value.trim() !== "") {
+                const box = document.getElementById('messages');
+                const msg = document.createElement('div');
+                msg.style = "background:var(--mint); padding:10px; border-radius:10px; margin-bottom:10px; align-self:flex-end;";
+                msg.innerHTML = `<strong>Vous :</strong> ${input.value}`;
+                box.appendChild(msg);
+                input.value = "";
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
